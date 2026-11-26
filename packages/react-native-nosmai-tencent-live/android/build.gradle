@@ -1,0 +1,65 @@
+apply plugin: "com.android.library"
+apply plugin: "kotlin-android"
+
+def nosmaiSdkVersion = "3.0.7"
+def liteavSdkVersion = "13.5.0.20670"
+
+def safeExtGet(prop, fallback) {
+    rootProject.ext.has(prop) ? rootProject.ext.get(prop) : fallback
+}
+
+android {
+    namespace = "com.nosmai.tencent_live"
+    compileSdk = safeExtGet("compileSdkVersion", 36)
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main.java.srcDirs += "src/main/kotlin"
+    }
+
+    defaultConfig {
+        minSdk = Math.max(24, safeExtGet("minSdkVersion", 24) as int)
+        consumerProguardFiles "consumer-rules.pro"
+    }
+}
+
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
+dependencies {
+    implementation "com.facebook.react:react-android"
+    // Tencent RTC ships from Maven Central; the library brings it so apps add nothing.
+    implementation "com.tencent.liteav:LiteAVSDK_Professional:${liteavSdkVersion}"
+    // The app packages ONE copy of the Nosmai runtime (through @nosmai/react-native-effects-sdk);
+    // this module only compiles against it.
+    compileOnly "com.nosmai:nosmai-sdk:${nosmaiSdkVersion}@aar"
+}
+
+// The Nosmai AAR is served from its GitHub release. Registered for every project, so the app and
+// this module resolve it regardless of evaluation order.
+rootProject.allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        ivy {
+            name = "nosmaiTencentLiveSdk"
+            url = uri("https://github.com/nosmai/nosmai_effects_sdk_android/releases/download")
+            patternLayout {
+                artifact("v[revision]/[artifact]-[revision].[ext]")
+            }
+            metadataSources {
+                artifact()
+            }
+            content {
+                includeModule("com.nosmai", "nosmai-sdk")
+            }
+        }
+    }
+}

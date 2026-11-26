@@ -1,0 +1,14 @@
+{
+  "NOSMAI_LICENSE_KEY": "",
+  "NOSMAI_IOS_LICENSE_KEY": "",
+  "TRTC_SDK_APP_ID": "",
+  "TRTC_ROOM_ID": "1001",
+  "TRTC_HOST_USER_ID": "host_nosmai",
+  "TRTC_HOST_USER_SIG": "",
+  "TRTC_VIEWER_USER_ID": "viewer_nosmai",
+  "TRTC_VIEWER_USER_SIG": "",
+  "TRTC_USERSIG_URL": "",
+  "AUTO_ROLE": "",
+  "AUTO_START": "",
+  "AUTO_STOP_AFTER": ""
+}
